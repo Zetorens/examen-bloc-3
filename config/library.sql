@@ -21,8 +21,9 @@ SET time_zone = "+00:00";
 -- Base de données : `library`
 --
 CREATE DATABASE IF NOT EXISTS library;
-CREATE USER 'libr'@'%' IDENTIFIED BY 'NIEN97BF21OZEFJOZEO';
-GRANT ALL PRIVILEGES ON library.* TO 'libr'@'%' WITH GRANT OPTION;
+-- Définir un mot de passe local avant l'import et le reporter dans .env.
+CREATE USER IF NOT EXISTS 'libr'@'localhost' IDENTIFIED BY 'CHANGE_ME_BEFORE_IMPORT';
+GRANT SELECT, INSERT, UPDATE, DELETE ON library.* TO 'libr'@'localhost';
 USE library;
 -- --------------------------------------------------------
 
