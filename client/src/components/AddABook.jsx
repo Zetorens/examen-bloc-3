@@ -45,7 +45,7 @@ const AddBook = () => {
                 setIsbn('')
             } else {
                 const errorData = await response.json()
-                setErrors(errorData.errors || ['Une erreur est survenue'])
+                setErrors(errorData.errors || [errorData.message || 'Une erreur est survenue'])
             }
         } catch (error) {
             setErrors([error.message])
@@ -118,6 +118,8 @@ const AddBook = () => {
                         <input
                             type="text"
                             name="isbn"
+                            placeholder="Ex. 978-2-1234-5678-9"
+                            maxLength="17"
                             value={isbn}
                             onChange={(e) => setIsbn(e.target.value)}
                             required

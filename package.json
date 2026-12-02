@@ -1,15 +1,20 @@
 {
   "scripts": {
-    "prod": "nodemon app.js"
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "prod": "node app.js",
+    "test": "node --test"
   },
   "dependencies": {
-    "bcrypt": "^5.1.1",
-    "body-parser": "^1.20.2",
+    "bcrypt": "^6.0.0",
     "cookie-parser": "^1.4.6",
     "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
     "express": "^4.19.2",
     "jsonwebtoken": "^9.0.2",
-    "mysql2": "^3.10.0",
-    "nodemon": "^3.1.4"
+    "mysql2": "^3.10.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
   }
 }

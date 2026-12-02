@@ -1,50 +1,23 @@
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import './../styles/sidebar.css'
+
 const base = import.meta.env.VITE_BASE_URL || '/'
 
-const Sidebar = ({userT}) => {
-    const [user, setUser] = useState(null);
+const Sidebar = ({ userT }) => {
+    const [user, setUser] = useState(null)
 
     useEffect(() => {
-        fetch(base+'api/session', {
-            credentials: 'include'
-        })
-        .then(response => {
-            if(response.status === 200) return response.json()
-            else throw new Error("Account not found")
-        })
-        .then(data => {
-            console.log(data)
-            setUser(data.user)
-        })
-            .catch(error => setUser(null))
-    }, [])
-    useEffect(() => {
-        console.log(userT)
-        fetch(base+'api/session', {
-            credentials: 'include'
-        })
-            .then(response => {
-                if(response.status === 200) return response.json()
-                else throw new Error("Account not found")
-            })
+        fetch(`${base}api/session`, { credentials: 'include' })
+            .then(response => response.ok ? response.json() : Promise.reject())
             .then(data => setUser(data.user))
-            .catch(error => setUser(null))
+            .catch(() => setUser(null))
     }, [userT])
 
-    const handleLogout = () => {
-        fetch(base+'api/logout', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            credentials: 'include'
-        })
-            .then(() => {
-                setUser(null);
-                window.location.href = '/';
-            })
+    const handleLogout = async () => {
+        await fetch(`${base}api/logout`, { method: 'POST', credentials: 'include' })
+        setUser(null)
+        window.location.href = '/'
     }
 
     return (
@@ -53,9 +26,9 @@ const Sidebar = ({userT}) => {
                 {user?.role ? (
                     <>
                         <li>Bonjour {user.email}</li>
-                        <li style={{textAlign: 'right'}}><i>{user.role}</i></li>
+                        <li style={{ textAlign: 'right' }}><i>{user.role}</i></li>
                         <li><Link to="/books">Voir la liste des livres</Link></li>
-                        <li><Link to="/profile">Mon profil</Link></li>
+                        <li><Link to="/loans">Mes emprunts</Link></li>
                         <li><button onClick={handleLogout}>Déconnexion</button></li>
                     </>
                 ) : (

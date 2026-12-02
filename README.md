@@ -1,69 +1,101 @@
-# Guide d'installation
+# Bibliotheque XYZ - Examen Bloc 3
 
-## Installation en local
+## Prerequis
 
-### Initialiser le projet
+- Node.js 22 ou version compatible
+- npm
+- MySQL 8
 
-1. Verifier la présence de Node.js et NPM
+## Installation
+
 ```shell
-node -v
-npm -v
-```
-
-
-2. installer les dépendances
-```shell
-npm i
-```
-```shell 
+npm install
 cd client
-npm i
-cd  ..
+npm install
+cd ..
 ```
 
-2. Importer le script SQL dans votre base de donnée
+Copier `.env.example` vers `.env`, puis renseigner les identifiants MySQL et un secret JWT long et aleatoire. Le fichier `.env` ne doit jamais etre commit.
+
+## Base de donnees
+
+Importer le schema initial :
+
 ```shell
-    mysql -u [username] -p [database_name] < ./config/library.sql
+mysql -u root -p < ./config/library.sql
 ```
-Un mot de passe vous sera alors demandé, dans le cas ou aucun mot de passe n'es configuré sur votre base, vous pouvez retirer le `-p`
-Par exemple pour un utilisateur root sans mot de passe avec une base de donnée library:
+
+Puis appliquer la migration des emprunts :
+
 ```shell
-    mysql -u root library < ./config/library.sql
+mysql -u root -p < ./config/migrations/001_create_emprunts.sql
 ```
 
+La migration cree la table `emprunts` avec des cles etrangeres en `ON DELETE RESTRICT` afin de conserver l'historique.
 
-### Lancer le projet
+## Demarrage
 
+Terminal 1 :
 
-**Afin de lancer le projet en local, commentez la ligne 8 ( base ) du ficher vite.config.js ( celle ci doit être décommentée pour la mise en production" ) en cas de build en local, récupérez le fichier ou son contenu : .env.production du dossier client**
-
-**En cas de problème baseURL : indiquez une variable baseURL avec comme valeure : ""** 
-
-1. Exécuter le serveur et le client dans 2 terminaux différents
 ```shell
-node app.js
+npm run dev
 ```
+
+Terminal 2 :
+
 ```shell
 cd client
 npm run dev
 ```
 
-2. Accéder à l'Application
-Ouvrez votre navigateur et allez sur la page http://localhost:5174 et http://localhost:3000 pour l'api.
+Application : `http://localhost:5173` ou l'URL affichee par Vite.
 
-Attention les appels API ne sont pas diriger vers le 3000, il faut donc les modifiers
+## Tests et controles
 
-3. Connexion
-Connectez vous à l'aide d'un des comptes via la page Connexion
-**Rôle Admin :**
+Depuis la racine :
+
+```shell
+npm test
+node --check app.js
+node --check server.js
+node --check middleware/auth.js
+node --check router/books.js
+node --check router/users.js
+node --check router/loans.js
+npm audit --omit=dev
 ```
+
+Depuis `client` :
+
+```shell
+npm run lint
+npm run build
+npm audit --omit=dev
+```
+
+## Comptes de demonstration
+
+Administrateur :
+
+```text
 john@smith.com
 azerty
 ```
 
-OU
-**Rôle utilisateur :**
-```
-marc@lord.com 
+Utilisateur :
+
+```text
+marc@lord.com
 azerty
 ```
+
+Ces comptes sont fournis uniquement pour les tests locaux. En production, utiliser des mots de passe personnels et un secret JWT aleatoire.
+
+## Fonctionnalites
+
+- Consultation du catalogue et des details des livres.
+- Ajout, modification et suppression des livres par un administrateur.
+- Emprunt d'un livre disponible par un utilisateur authentifie.
+- Date de retour limitee a 30 jours.
+- Retour, historique personnel et detection des retards.
+- Protection des routes, validation serveur, transactions SQL et gestion centralisee des erreurs.
