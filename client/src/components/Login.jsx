@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 const base = import.meta.env.VITE_BASE_URL || '/'
 
 const Login = ({setUserT}) => {
@@ -26,7 +26,7 @@ const Login = ({setUserT}) => {
 
             if (response.ok) {
                 setUserT(data)
-                navigate('/dashboard') // Redirige vers le tableau de bord après une connexion réussie
+                navigate(data.user?.role === 'admin' ? '/dashboard' : '/books')
             } else {
                 setError(data.message || 'Une erreur est survenue. Veuillez réessayer.')
             }
@@ -57,7 +57,7 @@ const Login = ({setUserT}) => {
                 <button type="submit">Se connecter</button>
             </form>
             {error && <p>{error}</p>}
-            <p>Vous n'avez pas de compte ? <a href={`${base}/register`}>S'inscrire</a></p>
+            <p>Vous n'avez pas de compte ? <Link to="/register">S'inscrire</Link></p>
         </div>
     )
 }
